@@ -18,7 +18,7 @@ type Labelled = Pick<IssueDetail, "labels">;
 type Assigned = Pick<IssueDetail, "tracker" | "assignees">;
 
 function singleAssignee({ tracker }: Assigned) {
-  return tracker === "linear" || tracker === "jira" || tracker === "azure-devops";
+  return ["linear", "jira", "azure-devops", "youtrack"].includes(tracker);
 }
 
 const sameLogin = (a: IssueActor, b: IssueActor) => a.login.toLowerCase() === b.login.toLowerCase();
