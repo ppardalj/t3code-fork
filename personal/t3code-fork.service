@@ -1,0 +1,30 @@
+[Unit]
+Description=T3 Code, fork con YouTrack (instancia de prueba)
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+Environment=T3CODE_HOME=%h/.t3-fork
+Environment=T3CODE_ENVIRONMENT_LABEL="Fork con YouTrack"
+Environment=T3CODE_TELEMETRY_ENABLED=false
+Environment=TZ=Europe/Madrid
+# Sin esto crea un proyecto con la carpeta personal en el primer arranque.
+Environment=T3CODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD=false
+# Arranca el servidor a secas, sin el lanzador de servicio: sin él no puede actualizarse solo a la
+# versión oficial.
+ExecStart=%h/.t3-fork/actual/t3 --no-browser --host 127.0.0.1 --port 3873
+KillMode=mixed
+OOMPolicy=continue
+Restart=always
+RestartSec=5
+MemoryHigh=2560M
+MemoryMax=3G
+# La salida normal lleva un enlace de entrada al arrancar; el registro completo está en
+# ~/.t3-fork/userdata/logs.
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=default.target
